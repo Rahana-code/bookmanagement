@@ -1,5 +1,7 @@
 package com.example.spring_book.entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 
@@ -10,6 +12,15 @@ private int bookid;
 private String title;
 private String author;
 private double price;
+@JsonProperty(access=JsonProperty.Access.WRITE_ONLY)
+private String password;
+
+public String getPassword() {
+	return password;
+}
+public void setPassword(String password) {
+	this.password = password;
+}
 public int getBookid() {
 	return bookid;
 }
