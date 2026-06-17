@@ -1,10 +1,13 @@
 package com.example.spring_book.service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.example.spring_book.dto.BookRequestDTO;
+import com.example.spring_book.dto.BookResponseDTO;
 import com.example.spring_book.entity.Book;
 import com.example.spring_book.repository.BookRepository;
 
@@ -15,29 +18,75 @@ public class BookServiceImpl implements BookService {
     private BookRepository repo;
 
     @Override
-    public Book addBook(Book book) {
-        return repo.save(book);
+    public BookResponseDTO addBook(BookRequestDTO dto) {
+
+        Book book = new Book();
+
+        book.setBookid(dto.getBookid());
+        book.setTitle(dto.getTitle());
+        book.setAuthor(dto.getAuthor());
+        book.setPrice(dto.getPrice());
+        book.setPassword(dto.getPassword());
+
+        Book savedBook = repo.save(book);
+
+        return convertToResponseDTO(savedBook);
     }
 
     @Override
-    public List<Book> getAllBooks() {
-        return repo.findAll();
+    public List<BookResponseDTO> getAllBooks() {
+
+        return repo.findAll()
+                .stream()
+                .map(this::convertToResponseDTO)
+                .collect(Collectors.toList());
     }
 
     @Override
-    public Book getBookById(int id) {
-        return repo.findById(id).orElse(null);
+    public BookResponseDTO getBookById(int id) {
+
+        Book book = repo.findById(id).orElse(null);
+
+        if (book == null) {
+            return null;
+        }
+
+        return convertToResponseDTO(book);
     }
 
     @Override
-    public Book updateBook(int id, Book book) {
+    public BookResponseDTO updateBook(int id, BookRequestDTO dto) {
+
+        Book book = new Book();
+
         book.setBookid(id);
-        return repo.save(book);
+        book.setTitle(dto.getTitle());
+        book.setAuthor(dto.getAuthor());
+        book.setPrice(dto.getPrice());
+        book.setPassword(dto.getPassword());
+
+        Book updatedBook = repo.save(book);
+
+        return convertToResponseDTO(updatedBook);
     }
 
     @Override
     public String deleteBook(int id) {
+
         repo.deleteById(id);
+
         return "Book Deleted Successfully";
+    }
+
+    private BookResponseDTO convertToResponseDTO(Book book) {
+
+        BookResponseDTO response = new BookResponseDTO();
+
+        response.setBookid(book.getBookid());
+        response.setTitle(book.getTitle());
+        response.setAuthor(book.getAuthor());
+        response.setPrice(book.getPrice());
+
+        return response;
     }
 }

@@ -5,8 +5,11 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import com.example.spring_book.entity.Book;
+import com.example.spring_book.dto.BookRequestDTO;
+import com.example.spring_book.dto.BookResponseDTO;
 import com.example.spring_book.service.BookService;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/books")
@@ -16,29 +19,36 @@ public class BookController {
     private BookService service;
 
     @PostMapping
-    public Book addBook(@RequestBody Book book) {
-        return service.addBook(book);
+    public BookResponseDTO addBook(
+            @Valid @RequestBody BookRequestDTO dto) {
+
+        return service.addBook(dto);
     }
 
     @GetMapping
-    public List<Book> getAllBooks() {
+    public List<BookResponseDTO> getAllBooks() {
+
         return service.getAllBooks();
     }
 
     @GetMapping("/{id}")
-    public Book getBookById(@PathVariable int id) {
+    public BookResponseDTO getBookById(
+            @PathVariable int id) {
+
         return service.getBookById(id);
     }
 
     @PutMapping("/{id}")
-    public Book updateBook(@PathVariable int id,
-                           @RequestBody Book book) {
+    public BookResponseDTO updateBook(
+            @PathVariable int id,
+            @Valid @RequestBody BookRequestDTO dto) {
 
-        return service.updateBook(id, book);
+        return service.updateBook(id, dto);
     }
 
     @DeleteMapping("/{id}")
-    public String deleteBook(@PathVariable int id) {
+    public String deleteBook(
+            @PathVariable int id) {
 
         return service.deleteBook(id);
     }

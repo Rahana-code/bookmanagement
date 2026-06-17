@@ -2,17 +2,18 @@ package com.example.spring_book.service;
 
 import java.util.List;
 
-import com.example.spring_book.entity.Book;
+import com.example.spring_book.dto.BookRequestDTO;
+import com.example.spring_book.dto.BookResponseDTO;
 
 public interface BookService {
 
-    Book addBook(Book book);
+    BookResponseDTO addBook(BookRequestDTO dto);
 
-    List<Book> getAllBooks();
+    List<BookResponseDTO> getAllBooks();
 
-    Book getBookById(int id);
+    BookResponseDTO getBookById(int id);
 
-    Book updateBook(int id, Book book);
+    BookResponseDTO updateBook(int id, BookRequestDTO dto);
 
     String deleteBook(int id);
 }
