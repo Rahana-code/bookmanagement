@@ -8,7 +8,6 @@ import org.springframework.web.bind.annotation.*;
 
 import com.example.spring_book.dto.BookRequestDTO;
 import com.example.spring_book.dto.BookResponseDTO;
-import com.example.spring_book.dto.ErrorResponseDTO;
 import com.example.spring_book.service.BookService;
 import com.example.spring_book.validation.BookValidation;
 
@@ -22,12 +21,7 @@ public class BookController {
     @PostMapping
     public ResponseEntity<?> addBook(@RequestBody BookRequestDTO dto) {
 
-        String error = BookValidation.validateBook(dto);
-
-        if (error != null) {
-            return ResponseEntity.badRequest()
-                    .body(new ErrorResponseDTO(error));
-        }
+        BookValidation.validateBook(dto);
 
         return ResponseEntity.ok(service.addBook(dto));
     }
@@ -44,7 +38,7 @@ public class BookController {
 
         if (book == null) {
             return ResponseEntity.status(404)
-                    .body(new ErrorResponseDTO("Book not found"));
+                    .body("Book not found");
         }
 
         return ResponseEntity.ok(book);
