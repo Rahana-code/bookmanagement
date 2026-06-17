@@ -5,8 +5,12 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import com.example.spring_book.dto.BookRequestDTO;
+import com.example.spring_book.dto.BookResponseDTO;
 import com.example.spring_book.entity.Book;
 import com.example.spring_book.repository.BookRepository;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/books")
@@ -16,8 +20,29 @@ public class BookController {
     private BookRepository repo;
 
     @PostMapping
-    public Book addBook(@RequestBody Book book) {
-        return repo.save(book);
+    public BookResponseDTO addBook(
+            @Valid @RequestBody BookRequestDTO request) {
+
+        Book book = new Book();
+
+        book.setBookid(request.getBookid());
+        book.setTitle(request.getTitle());
+        book.setAuthor(request.getAuthor());
+        book.setPrice(request.getPrice());
+        book.setPassword(request.getPassword());
+
+        Book savedBook = repo.save(book);
+
+        BookResponseDTO response =
+                new BookResponseDTO();
+
+        
+        response.setBookid(savedBook.getBookid());
+        response.setTitle(savedBook.getTitle());
+        response.setAuthor(savedBook.getAuthor());
+        response.setPrice(savedBook.getPrice());
+
+        return response;
     }
 
     @GetMapping
