@@ -77,7 +77,14 @@ public class BookServiceImpl implements BookService {
 
         return "Book Deleted Successfully";
     }
+    @Override
+    public List<BookResponseDTO> getBooksByAuthorAndPrice(String author, double price) {
 
+        return repo.findBooksByAuthorAndPriceGreaterThan(author, price)
+                .stream()
+                .map(this::convertToResponseDTO)
+                .collect(Collectors.toList());
+    }
     private BookResponseDTO convertToResponseDTO(Book book) {
 
         BookResponseDTO response = new BookResponseDTO();

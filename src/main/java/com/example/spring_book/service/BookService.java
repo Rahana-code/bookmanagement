@@ -16,4 +16,6 @@ public interface BookService {
     BookResponseDTO updateBook(int id, BookRequestDTO dto);
 
     String deleteBook(int id);
+
+    List<BookResponseDTO> getBooksByAuthorAndPrice(String author, double price);
 }

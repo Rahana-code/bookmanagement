@@ -57,4 +57,11 @@ public class BookController {
 
         return service.deleteBook(id);
     }
+    @GetMapping("/search")
+    public List<BookResponseDTO> getBooksByAuthorAndPrice(
+            @RequestParam String author,
+            @RequestParam double price) {
+
+        return service.getBooksByAuthorAndPrice(author, price);
+    }
 }
