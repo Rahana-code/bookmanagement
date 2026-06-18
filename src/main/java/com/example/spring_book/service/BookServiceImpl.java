@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import com.example.spring_book.dto.BookRequestDTO;
@@ -18,6 +20,7 @@ public class BookServiceImpl implements BookService {
     private BookRepository repo;
 
     @Override
+    @CacheEvict(value = "books", allEntries = true)
     public BookResponseDTO addBook(BookRequestDTO dto) {
 
         Book book = new Book();
@@ -34,6 +37,7 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
+    @Cacheable("books")
     public List<BookResponseDTO> getAllBooks() {
 
         return repo.findAll()
@@ -43,6 +47,7 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
+    @Cacheable(value = "book", key = "#id")
     public BookResponseDTO getBookById(int id) {
 
         Book book = repo.findById(id).orElse(null);
@@ -55,6 +60,7 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
+    @CacheEvict(value = {"books", "book"}, allEntries = true)
     public BookResponseDTO updateBook(int id, BookRequestDTO dto) {
 
         Book book = new Book();
@@ -71,12 +77,14 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
+    @CacheEvict(value = {"books", "book"}, allEntries = true)
     public String deleteBook(int id) {
 
         repo.deleteById(id);
 
         return "Book Deleted Successfully";
     }
+
     @Override
     public List<BookResponseDTO> getBooksByAuthorAndPrice(String author, double price) {
 
@@ -85,6 +93,7 @@ public class BookServiceImpl implements BookService {
                 .map(this::convertToResponseDTO)
                 .collect(Collectors.toList());
     }
+
     private BookResponseDTO convertToResponseDTO(Book book) {
 
         BookResponseDTO response = new BookResponseDTO();
